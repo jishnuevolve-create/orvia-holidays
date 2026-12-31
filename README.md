@@ -40,7 +40,7 @@ The visitor sees the thank-you message only after at least one destination accep
 
 ### Client preview (GitHub Pages)
 
-Every push to `main` publishes https://jishnuevolve-create.github.io/orvia-holidays/ through `.github/workflows/preview.yml`. The preview is hidden from search engines and its form sends nothing. In the repository settings, Pages > Source must be "GitHub Actions".
+Every push to `main` publishes https://jishnuevolve-create.github.io/orvia-holidays/ through `.github/workflows/preview.yml`. The preview is hidden from search engines and its form sends nothing. Setting Pages > Source to "GitHub Actions" in the repository settings avoids a blank page for a minute after each push.
 
 The preview settings (`BASE_PATH`, `VITE_PREVIEW`) live only in that workflow. A normal `npm run build` is ready for the main domain.
 
