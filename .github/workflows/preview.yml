@@ -2,14 +2,9 @@ name: Publish client preview
 on:
   push:
     branches: [main]
-  # While Pages > Source is "Deploy from a branch", GitHub also publishes the raw source on every push.
-  # Running again after it finishes puts the built site back.
-  workflow_run:
-    workflows: [pages build and deployment]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -37,5 +32,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # While Pages > Source is "Deploy from a branch", GitHub also publishes the raw source on every push.
+      # Wait for that to finish so the built site is published last.
+      - name: Wait for the built-in Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path | startswith("dynamic/pages/"))][0].status // "none"')
+            echo "Built-in build: $status"
+            [ "$status" = completed ] && break
+            [ "$status" = none ] && [ "$i" -ge 6 ] && break
+            sleep 10
+          done
       - id: deploy
         uses: actions/deploy-pages@v4
