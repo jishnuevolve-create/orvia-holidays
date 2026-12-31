@@ -14,7 +14,7 @@ export const company: {
 } = {
   name: 'ORVIA Holidays',
   legalName: 'ORVIA Holidays Pvt. Ltd.',
-  logo: { color: '/brand/orvia-logo.svg', white: '/brand/orvia-logo-white.svg', width: 780, height: 348 },
+  logo: { color: `${import.meta.env.BASE_URL}brand/orvia-logo.svg`, white: `${import.meta.env.BASE_URL}brand/orvia-logo-white.svg`, width: 780, height: 348 },
   phone: null,
   email: null,
   address: null,

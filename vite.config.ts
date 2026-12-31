@@ -48,7 +48,18 @@ function siteUrl(url: string | undefined): Plugin {
   };
 }
 
+/** Client previews must not appear in search results in place of the real domain. */
+function noindex(): Plugin {
+  return {
+    name: 'orvia-noindex',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' }],
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  return { plugins: [react(), tailwindcss(), enquiryApi(env), siteUrl(env.VITE_SITE_URL)] };
+  return {
+    base: env.BASE_PATH || '/',
+    plugins: [react(), tailwindcss(), enquiryApi(env), siteUrl(env.VITE_SITE_URL), env.VITE_PREVIEW === 'true' && noindex()],
+  };
 });

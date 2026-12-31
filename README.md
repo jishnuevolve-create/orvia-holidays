@@ -38,6 +38,12 @@ The visitor sees the thank-you message only after at least one destination accep
 - **Any Node host** (VPS, Render, Railway): run `npm run build`, then `npm start`. On hosts that wipe the disk on deploy, do not rely on the file.
 - **Static hosting only:** upload `dist/` and set `VITE_ENQUIRY_ENDPOINT` to a form service such as Formspree before building.
 
+### Client preview (GitHub Pages)
+
+Every push to `main` publishes https://jishnuevolve-create.github.io/orvia-holidays/ through `.github/workflows/preview.yml`. The preview is hidden from search engines and its form sends nothing. In the repository settings, Pages > Source must be "GitHub Actions".
+
+The preview settings (`BASE_PATH`, `VITE_PREVIEW`) live only in that workflow. A normal `npm run build` is ready for the main domain.
+
 ## Where things are
 
 - `src/content/`: destinations, services, gallery and photos

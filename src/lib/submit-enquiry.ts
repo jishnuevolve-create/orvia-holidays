@@ -6,6 +6,10 @@ export type SubmitResult = { ok: true } | { ok: false; message: string; errors?:
 const EXTERNAL = import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined;
 
 export async function submitEnquiry(enquiry: Enquiry, website: string): Promise<SubmitResult> {
+  // The client preview is static hosting with nowhere to deliver an enquiry, so say so and send nothing.
+  if (import.meta.env.VITE_PREVIEW === 'true') {
+    return { ok: false, message: 'This is a preview of the website, so your request was not sent. The form will accept requests once the site launches.' };
+  }
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const payload = EXTERNAL
     ? { ...enquiry, phone: fullPhone(enquiry), timezone }
