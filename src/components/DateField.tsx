@@ -53,12 +53,12 @@ export function DateField({ id, value, onChange, label, placeholder, required, i
         onClick={() => setOpen(!open)}
         className={bare ? 'block w-full text-left' : 'field flex items-center justify-between gap-2 text-left'}
       >
-        <span className={shown ? '' : 'text-muted'}>{shown || placeholder}</span>
+        <span className={shown ? '' : 'font-normal'}>{shown || placeholder}</span>
         {!bare && <CalendarDays aria-hidden size={18} className="shrink-0 text-brand" />}
       </button>
       {open && (
-        <div role="dialog" aria-label={label} data-lenis-prevent className={`absolute left-0 z-20 ${bare ? 'bottom-full mb-6' : 'top-full mt-2'} min-h-80 min-w-[18.5rem] rounded-2xl bg-white p-3 text-ink shadow-lift ring-1 ring-deep/10`}>
-          <Suspense fallback={<p className="p-4 text-sm text-muted">Loading calendar…</p>}>
+        <div role="dialog" aria-label={label} data-lenis-prevent className={`absolute left-0 z-20 ${bare ? 'bottom-full mb-6' : 'top-full mt-2'} min-h-80 min-w-[18.5rem] rounded-2xl bg-white p-3 text-brand shadow-lift ring-1 ring-brand/10`}>
+          <Suspense fallback={<p className="p-4 text-sm text-brand">Loading calendar…</p>}>
             <Calendar
               selected={value ? parseISO(value) : undefined}
               onSelect={(date) => {

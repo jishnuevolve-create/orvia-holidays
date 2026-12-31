@@ -28,9 +28,9 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos;
 
-/** The logo blue. The CDN tints every photo with it, so the whole site stays in one colour. */
-const SHADE = '1b78b5';
+/** Photos arrive in greyscale; `.photo` in index.css then turns black into the logo blue and leaves white as it is. */
+const SHADE = 'sat=-100&con=25&gam=-15';
 
 export function photoUrl(key: PhotoKey, width: number, quality = 70) {
-  return `https://images.unsplash.com/photo-${photos[key].id}?auto=format&fit=crop&w=${width}&q=${quality}&monochrome=${SHADE}`;
+  return `https://images.unsplash.com/photo-${photos[key].id}?auto=format&fit=crop&w=${width}&q=${quality}&${SHADE}`;
 }

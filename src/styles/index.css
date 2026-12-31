@@ -2,27 +2,18 @@
 @import '@fontsource/young-serif/400.css';
 @import '@fontsource-variable/montserrat/wght.css';
 
-/* One colour: every token is the logo blue, #1b78b5, made lighter or darker. */
+/* Two colours: the logo blue and white. The two pale tones are white with a trace of the blue. */
 @theme {
   --color-brand: #1b78b5;
-  --color-brand-dark: #14608f;
-  --color-deep: #0c4063;
-  --color-abyss: #062236;
-  --color-glow: #8ccbf0;
-  --color-shoal: #c5e3f5;
-  --color-sky: #e6f3fb;
-  --color-mist: #f4fafe;
-  --color-ink: #0b3350;
-  --color-muted: #48708b;
-  --color-muted-strong: #3c627b;
-  --color-danger: #0c4063;
+  --color-sky: #f3f9fd;
+  --color-mist: #f8fcfe;
 
   /* Closest open-licence matches to the logo: its soft curled serif, and the wide sans of "HOLIDAYS PVT LTD". */
   --font-display: 'Young Serif', Georgia, serif;
   --font-sans: 'Montserrat Variable', Montserrat, system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(6 34 54 / 0.05), 0 14px 36px -14px rgb(6 34 54 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(6 34 54 / 0.06), 0 32px 64px -20px rgb(6 34 54 / 0.38);
+  --shadow-soft: 0 1px 2px rgb(27 120 181 / 0.05), 0 14px 36px -14px rgb(27 120 181 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(27 120 181 / 0.06), 0 32px 64px -20px rgb(27 120 181 / 0.38);
   --ease-tide: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
@@ -31,14 +22,14 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans font-medium text-brand antialiased;
     overflow-x: clip;
   }
   section[id] {
     scroll-margin-top: 1rem;
   }
   h1, h2, h3 {
-    @apply font-display text-deep;
+    @apply font-display text-brand;
     font-weight: 400;
     font-synthesis: none;
     letter-spacing: -0.015em;
@@ -58,7 +49,8 @@
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-shoal);
+    color: #fff;
+    background: var(--color-brand);
   }
 }
 
@@ -193,6 +185,24 @@
   }
 }
 
+/* Screening the logo blue over greyscale maps black to exactly #1b78b5 and white to white. */
+.photo {
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+}
+.photo:not(.absolute) {
+  position: relative;
+}
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-brand);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
 .round-btn {
   display: grid;
   place-items: center;
@@ -220,7 +230,7 @@ dialog[open] {
   animation: dialog-in 0.35s var(--ease-tide);
 }
 dialog::backdrop {
-  background: rgb(6 34 54 / 0.78);
+  background: rgb(27 120 181 / 0.78);
   backdrop-filter: blur(6px);
 }
 @keyframes dialog-in {
@@ -228,7 +238,7 @@ dialog::backdrop {
 }
 
 .field {
-  @apply h-12 w-full min-w-0 rounded-xl border border-[#7ba9c6] bg-white px-4 text-base text-ink transition-colors placeholder:text-muted hover:border-brand;
+  @apply h-12 w-full min-w-0 rounded-xl border border-brand/60 bg-white px-4 text-base font-medium text-brand transition-colors placeholder:font-normal placeholder:text-brand hover:border-brand;
 }
 .field:focus {
   @apply border-brand;
@@ -236,8 +246,8 @@ dialog::backdrop {
   outline-offset: 0;
 }
 .field[aria-invalid='true'] {
-  @apply border-danger bg-sky;
-  box-shadow: 0 0 0 1px var(--color-danger);
+  @apply border-brand bg-sky;
+  box-shadow: 0 0 0 1px var(--color-brand);
 }
 textarea.field {
   @apply h-auto py-3;

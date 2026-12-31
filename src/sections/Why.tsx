@@ -18,26 +18,26 @@ const plan = [
 /** Illustration of a trip plan, not a real app or booking. */
 function PlanPhone() {
   return (
-    <div role="img" aria-label="Illustration of a sample Maldives trip plan on a phone" className="w-[17.5rem] rounded-[3rem] bg-abyss p-2.5 shadow-[0_60px_90px_-30px_rgb(6_34_54/0.6)] ring-1 ring-brand/40 md:w-[19rem]">
-      <div aria-hidden className="relative overflow-hidden rounded-[2.4rem] bg-deep text-white">
+    <div role="img" aria-label="Illustration of a sample Maldives trip plan on a phone" className="w-[17.5rem] rounded-[3rem] bg-brand p-2.5 shadow-[0_60px_90px_-30px_rgb(27_120_181/0.6)] ring-1 ring-brand/40 md:w-[19rem]">
+      <div aria-hidden className="relative overflow-hidden rounded-[2.4rem] bg-white text-brand">
         <div className="relative h-64">
           <Photo photo="maldives" decorative sizes="30rem" />
-          <div className="absolute inset-0 bg-linear-to-t from-deep via-deep/20 to-abyss/50" />
-          <span className="absolute top-3 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-abyss" />
+          <div className="absolute inset-0 bg-linear-to-t from-white via-white/40 via-30% to-transparent to-60%" />
+          <span className="absolute top-3 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-brand" />
           <div className="absolute inset-x-5 bottom-3">
-            <p className="text-xs font-medium text-glow">Sample plan</p>
+            <p className="text-xs font-semibold">Sample plan</p>
             <p className="font-display text-3xl">Maldives</p>
           </div>
         </div>
         <div className="space-y-2.5 p-4">
-          <p className="flex items-center gap-2 text-xs text-white/80"><CalendarDays size={15} /> 4 days, 2 travellers</p>
+          <p className="flex items-center gap-2 text-xs font-medium"><CalendarDays size={15} /> 4 days, 2 travellers</p>
           {plan.map(({ icon: Icon, day, text }) => (
-            <div key={day} className="flex items-center gap-3 rounded-2xl bg-white/10 p-2.5">
-              <span className="grid size-9 place-items-center rounded-xl bg-brand"><Icon size={17} /></span>
-              <span className="text-[0.8rem] leading-tight"><span className="block text-glow">{day}</span>{text}</span>
+            <div key={day} className="flex items-center gap-3 rounded-2xl p-2.5 ring-1 ring-brand/30">
+              <span className="grid size-9 place-items-center rounded-xl bg-brand text-white"><Icon size={17} /></span>
+              <span className="text-[0.8rem] leading-tight"><span className="block font-semibold">{day}</span>{text}</span>
             </div>
           ))}
-          <span className="mt-3 block rounded-full bg-white py-3 text-center text-sm font-semibold text-deep">Made for you</span>
+          <span className="mt-3 block rounded-full bg-brand py-3 text-center text-sm font-semibold text-white">Made for you</span>
         </div>
       </div>
     </div>
@@ -63,10 +63,10 @@ export function Why() {
       </svg>
       <div className="shell relative grid items-center gap-14 lg:grid-cols-[1.05fr_auto_1fr] lg:gap-12 xl:gap-16">
         <div>
-          <Reveal><p className="caps text-brand-dark">Why choose us</p></Reveal>
-          <Heading accent="With Confidence" className="heading-xl mt-4">Travel</Heading>
+          <Reveal><p className="caps text-brand">Why choose us</p></Reveal>
+          <Heading className="heading-xl mt-4">Travel With Confidence</Heading>
           <Reveal delay={0.15}>
-            <p className="mt-5 max-w-[26rem] text-lg leading-relaxed text-muted">Every detail matters when it comes to creating an unforgettable journey. We bring them together in one plan, made for you.</p>
+            <p className="mt-5 max-w-[26rem] text-lg leading-relaxed text-brand">Every detail matters when it comes to creating an unforgettable journey. We bring them together in one plan, made for you.</p>
             <Button href="#contact" variant="outline" arrow className="mt-8">Start Your Plan</Button>
           </Reveal>
         </div>
@@ -80,7 +80,7 @@ export function Why() {
                 <span className="grid size-13 shrink-0 place-items-center rounded-full bg-white text-brand shadow-soft ring-1 ring-brand/15 transition-colors duration-500 group-hover:bg-brand group-hover:text-white"><Icon aria-hidden size={22} strokeWidth={1.7} /></span>
                 <span>
                   <h3 className="text-lg leading-snug">{title}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{text}</p>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-brand">{text}</p>
                 </span>
               </Reveal>
             </li>

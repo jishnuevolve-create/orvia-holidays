@@ -20,16 +20,16 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [index, onChange]);
-  const arrow = 'grid size-12 place-items-center rounded-full bg-sky text-deep transition-colors hover:bg-shoal';
+  const arrow = 'grid size-12 place-items-center rounded-full bg-sky text-brand transition-colors hover:bg-brand hover:text-white';
   return (
     <Modal label="Photo gallery" onClose={onClose} className="w-[72rem]">
-      <div className="h-[min(72dvh,46rem)] bg-abyss">
+      <div className="photo h-[min(72dvh,46rem)]">
         <img key={photo} src={photoUrl(photo, 1600, 80)} alt={photos[photo].alt} className="size-full object-contain" />
       </div>
       <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-7">
         <p aria-live="polite">
-          <span className="block font-display text-xl text-deep">{label}</span>
-          <span className="text-sm text-muted">Photo {index + 1} of {gallery.length}</span>
+          <span className="block font-display text-xl text-brand">{label}</span>
+          <span className="text-sm text-brand">Photo {index + 1} of {gallery.length}</span>
         </p>
         <div className="flex gap-2">
           <button type="button" aria-label="Previous photo" className={arrow} onClick={() => onChange((index - 1 + gallery.length) % gallery.length)}><ChevronLeft aria-hidden /></button>
@@ -52,8 +52,8 @@ export function Gallery() {
   return (
     <section id="gallery" ref={ref} className="sheet z-10 overflow-clip bg-white py-24 md:py-32">
       <div className="shell text-center">
-        <Reveal><p className="caps text-brand-dark">Gallery</p></Reveal>
-        <Heading accent="Favourite Escape" className="heading-xl mt-4">Explore Your Next</Heading>
+        <Reveal><p className="caps text-brand">Gallery</p></Reveal>
+        <Heading className="heading-xl mt-4">Explore Your Next Favourite Escape</Heading>
       </div>
       <div className="mt-14 space-y-4 md:space-y-5">
         {[gallery.slice(0, half), gallery.slice(half)].map((row, r) => (
@@ -62,8 +62,7 @@ export function Gallery() {
               <li key={g.photo} className={(i + r) % 2 ? 'w-[17rem] md:w-[25rem]' : 'w-[24rem] md:w-[39rem]'}>
                 <button type="button" onClick={() => setOpen(r * half + i)} aria-label={`${g.label}: view larger photo`} className="group relative block h-56 w-full overflow-hidden rounded-[1.75rem] bg-brand md:h-80">
                   <Photo photo={g.photo} sizes="42rem" className="transition-transform duration-[1.4s] ease-tide group-hover:scale-110" />
-                  <span className="absolute inset-0 bg-linear-to-t from-abyss/70 to-transparent to-50%" />
-                  <span className="absolute bottom-5 left-6 font-display text-xl text-white md:text-2xl">{g.label}</span>
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white px-5 py-2 font-display text-lg text-brand">{g.label}</span>
                 </button>
               </li>
             ))}

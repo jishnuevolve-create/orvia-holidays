@@ -21,7 +21,7 @@ export function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <EnquiryProvider>
-          <a href="#main" className="fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-deep px-5 py-3 font-semibold text-white focus:translate-y-0">Skip to content</a>
+          <a href="#main" className="fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-brand px-5 py-3 font-semibold text-white focus:translate-y-0">Skip to content</a>
           <Header />
           <main id="main">
             <Hero />

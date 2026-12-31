@@ -10,7 +10,7 @@ const STORY = 'At ORVIA Holidays Pvt. Ltd., we believe every journey deserves to
 const span = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 
 function Word({ children, progress, at }: { children: string; progress: MotionValue<number>; at: number }) {
-  const opacity = useTransform(progress, (p) => 0.22 + 0.78 * span(p, at, at + 0.05));
+  const opacity = useTransform(progress, (p) => 0.35 + 0.65 * span(p, at, at + 0.05));
   return <m.span style={{ opacity }}>{children} </m.span>;
 }
 
@@ -44,13 +44,13 @@ export function About() {
     <section id="about" ref={ref} className="relative z-10 h-[380vh] bg-mist motion-reduce:h-svh">
       <div className="sticky top-0 grid h-svh place-items-center overflow-clip">
         <m.div style={{ opacity: titleFade }} aria-hidden className="absolute inset-0 flex flex-col items-center justify-between py-[13svh] text-center md:justify-center md:py-0">
-          <m.span style={{ x: left }} className="font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-none text-deep md:absolute md:top-[15%] md:left-[6%]">Discover</m.span>
+          <m.span style={{ x: left }} className="font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-none text-brand md:absolute md:top-[15%] md:left-[6%]">Discover</m.span>
           <m.span style={{ x: right }} className="font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-none text-brand md:absolute md:right-[6%] md:bottom-[13%]">the World</m.span>
         </m.div>
 
         <m.div style={{ clipPath }} className="absolute inset-0 bg-brand">
           <m.div style={{ scale: zoom }} className="absolute inset-0"><Photo photo="clouds" sizes="(min-width: 48rem) 130vw, 200vh" /></m.div>
-          <m.div style={{ opacity: shade }} className="absolute inset-0 bg-abyss/65" />
+          <m.div style={{ opacity: shade }} className="absolute inset-0 bg-brand/85" />
         </m.div>
 
         <m.div aria-hidden style={{ scale: ringScale, opacity: ringFade }} className="absolute size-[54vmin]">
@@ -63,7 +63,7 @@ export function About() {
         </m.div>
 
         <m.div style={{ opacity: storyFade }} className="shell relative max-w-[62rem]! text-center text-white">
-          <p className="caps text-glow">About ORVIA Holidays</p>
+          <p className="caps text-white">About ORVIA Holidays</p>
           <h2 className="sr-only">Discover the World With ORVIA</h2>
           <p className="mt-6 font-display text-[clamp(1.45rem,3.6vw,2.9rem)] leading-[1.32] text-balance">
             {words.map((word, i) => <Word key={i} progress={p} at={0.46 + (0.4 * i) / words.length}>{word}</Word>)}

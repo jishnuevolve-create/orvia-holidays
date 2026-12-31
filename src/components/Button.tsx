@@ -8,10 +8,10 @@ const look = (bg: string, text: string, fill: string, over: string, line = 'tran
   ({ '--btn-bg': bg, '--btn-text': text, '--btn-fill': fill, '--btn-over': over, '--btn-line': line }) as CSSProperties;
 
 const variants = {
-  primary: look('var(--color-brand)', '#fff', '#fff', 'var(--color-brand-dark)', 'var(--color-brand)'),
-  outline: look('transparent', 'var(--color-deep)', 'var(--color-brand)', '#fff', 'var(--color-brand)'),
-  light: look('#fff', 'var(--color-deep)', 'var(--color-brand)', '#fff'),
-  glass: look('rgb(255 255 255 / 0.1)', '#fff', '#fff', 'var(--color-deep)', 'rgb(255 255 255 / 0.45)'),
+  primary: look('var(--color-brand)', '#fff', '#fff', 'var(--color-brand)', 'var(--color-brand)'),
+  outline: look('transparent', 'var(--color-brand)', 'var(--color-brand)', '#fff', 'var(--color-brand)'),
+  light: look('#fff', 'var(--color-brand)', 'var(--color-brand)', '#fff'),
+  glass: look('transparent', '#fff', '#fff', 'var(--color-brand)', 'rgb(255 255 255 / 0.7)'),
 };
 
 export function Button({ variant = 'primary', arrow = false, className = '', children, ...rest }: Props) {

@@ -46,7 +46,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-4">
       <div
         className={`mx-auto max-w-[80rem] rounded-[1.75rem] ring-1 transition-[background-color,box-shadow] duration-500 ${
-          solid ? 'bg-white/92 shadow-soft ring-deep/10 backdrop-blur-xl' : 'bg-transparent ring-transparent'
+          solid ? 'bg-white/95 shadow-soft ring-brand/10 backdrop-blur-xl' : 'bg-transparent ring-transparent'
         }`}
       >
         <div className="flex items-center justify-between gap-4 py-2 pr-2.5 pl-5 md:pl-7">
@@ -62,7 +62,7 @@ export function Header() {
                   <a
                     href={`#${id}`}
                     aria-current={active === id ? 'location' : undefined}
-                    className={`relative block rounded-full px-2.5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current]:after:scale-x-100 xl:px-4 xl:after:inset-x-4 ${solid ? 'text-ink hover:text-brand aria-[current]:text-brand' : 'text-white'}`}
+                    className={`relative block rounded-full px-2.5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current]:after:scale-x-100 xl:px-4 xl:after:inset-x-4 ${solid ? 'text-brand hover:text-brand aria-[current]:text-brand' : 'text-white'}`}
                   >
                     {label}
                   </a>
@@ -79,7 +79,7 @@ export function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen(!open)}
-              className="grid size-12 place-items-center rounded-full bg-sky text-deep lg:hidden"
+              className="grid size-12 place-items-center rounded-full bg-sky text-brand lg:hidden"
             >
               <span aria-hidden className="relative block h-3.5 w-5">
                 <span className={`absolute inset-x-0 top-0 h-0.5 rounded bg-current transition-transform duration-300 ${open ? 'translate-y-1.5 rotate-45' : ''}`} />
@@ -96,14 +96,14 @@ export function Header() {
           className={`grid transition-[grid-template-rows,opacity] duration-500 ease-tide lg:hidden ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
         >
           <nav aria-label="Mobile" className="overflow-hidden">
-            <ul className="max-h-[70dvh] overflow-y-auto border-t border-deep/10 px-3 py-3">
+            <ul className="max-h-[70dvh] overflow-y-auto border-t border-brand/10 px-3 py-3">
               {NAV.map(({ id, label }) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
                     aria-current={active === id ? 'location' : undefined}
-                    className="block rounded-2xl px-4 py-2.5 font-display text-xl text-deep aria-[current]:bg-sky aria-[current]:text-brand-dark"
+                    className="block rounded-2xl px-4 py-2.5 font-display text-xl text-brand aria-[current]:bg-sky aria-[current]:text-brand"
                   >
                     {label}
                   </a>

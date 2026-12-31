@@ -31,14 +31,14 @@ function Row({ field, label, error, required, hint, className = '', children }: 
 }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <label htmlFor={`f-${field}`} className="mb-1.5 block text-sm font-semibold text-deep">
-        {label}{required ? <span aria-hidden className="text-danger"> *</span> : <span className="font-normal text-muted"> (optional)</span>}
+      <label htmlFor={`f-${field}`} className="mb-1.5 block text-sm font-semibold text-brand">
+        {label}{required ? <span aria-hidden className="text-brand"> *</span> : <span className="font-normal text-brand"> (optional)</span>}
       </label>
       {children}
       {error ? (
-        <p id={`f-${field}-note`} className="mt-1.5 flex gap-1.5 text-sm font-semibold text-danger"><AlertCircle aria-hidden size={16} className="mt-0.5 shrink-0" />{error}</p>
+        <p id={`f-${field}-note`} className="mt-1.5 flex gap-1.5 text-sm font-semibold text-brand"><AlertCircle aria-hidden size={16} className="mt-0.5 shrink-0" />{error}</p>
       ) : hint ? (
-        <p id={`f-${field}-note`} className="mt-1.5 text-sm text-muted">{hint}</p>
+        <p id={`f-${field}-note`} className="mt-1.5 text-sm text-brand">{hint}</p>
       ) : null}
     </div>
   );
@@ -56,10 +56,10 @@ function Confirmation({ onReset }: { onReset: () => void }) {
       <div>
         <CheckCircle2 aria-hidden size={64} strokeWidth={1.3} className="mx-auto text-brand" />
         <h3 ref={heading} tabIndex={-1} className="mt-6 text-3xl outline-none md:text-4xl">Thank You for Choosing ORVIA!</h3>
-        <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted">
+        <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-brand">
           Your travel consultation request has been received. Our team will get in touch with you shortly.
         </p>
-        <p className="mx-auto mt-4 max-w-md text-muted">Your preferred date and time are a request until our team confirms them.</p>
+        <p className="mx-auto mt-4 max-w-md text-brand">Your preferred date and time are a request until our team confirms them.</p>
         <Button variant="outline" className="mt-8" onClick={onReset}>Send another request</Button>
       </div>
     </div>
@@ -127,12 +127,12 @@ export function EnquiryForm() {
     'aria-describedby': errors[field] || hasHint ? `f-${field}-note` : undefined,
     className: 'field',
   });
-  const legend = 'mb-4 font-display text-2xl leading-none text-deep';
+  const legend = 'mb-4 font-display text-2xl leading-none text-brand';
   const slots = availableSlots(values.appointmentDate);
 
   return (
     <form noValidate onSubmit={onSubmit} aria-labelledby="enquiry-heading">
-      <p className="mb-6 text-sm text-muted">Fields marked <span className="text-danger">*</span> are required.</p>
+      <p className="mb-6 text-sm text-brand">Fields marked <span className="text-brand">*</span> are required.</p>
 
       <fieldset className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
         <legend className={legend}>Your details</legend>
@@ -203,13 +203,13 @@ export function EnquiryForm() {
 
       <div role="alert">
         {failure && (
-          <p className="mt-6 flex gap-2.5 rounded-xl border-2 border-danger bg-sky p-4 font-medium text-danger"><AlertCircle aria-hidden size={20} className="mt-0.5 shrink-0" />{failure}</p>
+          <p className="mt-6 flex gap-2.5 rounded-xl border-2 border-brand bg-sky p-4 font-medium text-brand"><AlertCircle aria-hidden size={20} className="mt-0.5 shrink-0" />{failure}</p>
         )}
       </div>
       <Button type="submit" arrow={status === 'idle'} disabled={status === 'sending'} className="mt-7 min-h-14 w-full text-base">
         {status === 'sending' ? <><LoaderCircle aria-hidden size={20} className="animate-spin" /> Sending your request…</> : 'Book My Travel Consultation'}
       </Button>
-      <p className="mt-3 text-center text-sm text-muted">We only use these details to respond to your enquiry.</p>
+      <p className="mt-3 text-center text-sm text-brand">We only use these details to respond to your enquiry.</p>
     </form>
   );
 }
