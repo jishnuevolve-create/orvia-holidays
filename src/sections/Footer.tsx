@@ -18,14 +18,14 @@ const legal = {
 };
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
-  return <div><h2 className="mb-3 text-2xl text-white">{title}</h2>{children}</div>;
+  return <div><h2 className="mb-3 text-xl text-white">{title}</h2>{children}</div>;
 }
 
 export function Footer() {
   const { openEnquiry } = useEnquiry();
   const [doc, setDoc] = useState<keyof typeof legal | null>(null);
   return (
-    <footer className="relative -mt-0.5 bg-abyss pt-10 text-white">
+    <footer className="sheet z-10 -mt-14 bg-abyss pt-20 text-white">
       <div className="shell grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.2fr_1.2fr]">
         <div>
           <Logo onDark className="h-24" />
@@ -67,7 +67,7 @@ export function Footer() {
       {doc && (
         <Modal label={doc} onClose={() => setDoc(null)} className="w-[40rem]">
           <div className="p-8 md:p-10">
-            <h2 className="pr-12 text-4xl">{doc}</h2>
+            <h2 className="pr-12 text-3xl">{doc}</h2>
             <p className="mt-5 rounded-xl border border-dashed border-brand/50 bg-sky p-4 leading-relaxed text-ink"><strong>[Placeholder]</strong> {legal[doc]}</p>
           </div>
         </Modal>

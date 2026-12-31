@@ -41,15 +41,19 @@ export function Header() {
     };
   }, [open]);
 
+  const solid = scrolled || open;
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-4">
       <div
         className={`mx-auto max-w-[80rem] rounded-[1.75rem] ring-1 transition-[background-color,box-shadow] duration-500 ${
-          scrolled || open ? 'bg-white/90 shadow-soft ring-deep/10 backdrop-blur-xl' : 'bg-white/75 ring-white/60 backdrop-blur-md'
+          solid ? 'bg-white/92 shadow-soft ring-deep/10 backdrop-blur-xl' : 'bg-transparent ring-transparent'
         }`}
       >
         <div className="flex items-center justify-between gap-4 py-2 pr-2.5 pl-5 md:pl-7">
-          <a href="#home" aria-label="ORVIA Holidays, back to top" className="shrink-0 rounded-lg"><Logo className="h-13 lg:h-15" /></a>
+          <a href="#home" aria-label="ORVIA Holidays, back to top" className="relative shrink-0 rounded-lg">
+            <Logo className={`h-13 transition-opacity duration-500 lg:h-15 ${solid ? '' : 'opacity-0'}`} />
+            <span aria-hidden className={`absolute inset-0 transition-opacity duration-500 ${solid ? 'opacity-0' : ''}`}><Logo onDark className="h-13 lg:h-15" /></span>
+          </a>
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center xl:gap-1">
@@ -58,7 +62,7 @@ export function Header() {
                   <a
                     href={`#${id}`}
                     aria-current={active === id ? 'location' : undefined}
-                    className="relative block rounded-full px-2.5 py-2.5 text-[0.92rem] whitespace-nowrap font-medium text-ink transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-300 hover:text-brand hover:after:scale-x-100 aria-[current]:text-brand aria-[current]:after:scale-x-100 xl:px-4 xl:after:inset-x-4"
+                    className={`relative block rounded-full px-2.5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current]:after:scale-x-100 xl:px-4 xl:after:inset-x-4 ${solid ? 'text-ink hover:text-brand aria-[current]:text-brand' : 'text-white'}`}
                   >
                     {label}
                   </a>
@@ -68,7 +72,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button href="#contact" className="max-sm:hidden">Plan Your Trip</Button>
+            <Button href="#contact" variant={solid ? 'primary' : 'glass'} className="min-h-12! max-sm:hidden">Plan Your Trip</Button>
             <button
               type="button"
               aria-expanded={open}
@@ -99,7 +103,7 @@ export function Header() {
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
                     aria-current={active === id ? 'location' : undefined}
-                    className="block rounded-2xl px-4 py-2.5 font-display text-2xl font-semibold text-deep aria-[current]:bg-sky aria-[current]:text-brand-dark"
+                    className="block rounded-2xl px-4 py-2.5 font-display text-xl text-deep aria-[current]:bg-sky aria-[current]:text-brand-dark"
                   >
                     {label}
                   </a>

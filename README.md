@@ -51,6 +51,7 @@ The preview settings (`BASE_PATH`, `VITE_PREVIEW`) live only in that workflow. A
 - `src/styles/index.css`: colours, type and other design tokens
 - `shared/enquiry.ts`: form fields and validation, used by the page and the server
 - `public/brand/`: official logo, colour and white, extracted from the supplied PDF
-- `scripts/coastline.ts`: generates the coastline shapes
 
-Photos are from Unsplash and load from its CDN, which serves AVIF or WebP at the right size.
+Photos are from Unsplash. Its CDN serves AVIF or WebP at the right size and tints each one with the logo blue (`SHADE` in `src/content/images.ts`).
+
+Every colour is a lighter or darker version of the logo blue, `#1b78b5`. Headings use Young Serif and text uses Montserrat, the closest open-licence matches to the lettering in the logo.

@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { FloatingActions } from './components/FloatingActions.tsx';
 import { Header } from './components/Header.tsx';
 import { EnquiryProvider } from './lib/enquiry-context.tsx';
+import { startSmoothScroll } from './lib/scroll.ts';
 import { About } from './sections/About.tsx';
 import { Contact } from './sections/Contact.tsx';
 import { Destinations } from './sections/Destinations.tsx';
@@ -14,6 +16,7 @@ import { Services } from './sections/Services.tsx';
 import { Why } from './sections/Why.tsx';
 
 export function App() {
+  useEffect(startSmoothScroll, []);
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
@@ -22,14 +25,14 @@ export function App() {
           <Header />
           <main id="main">
             <Hero />
-            <About />
-            <Why />
             <Destinations />
             <Services />
-            <Gallery />
+            <About />
+            <Why />
             <Process />
-            <Contact />
+            <Gallery />
             <FinalCta />
+            <Contact />
           </main>
           <Footer />
           <FloatingActions />

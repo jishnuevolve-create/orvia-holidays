@@ -1,8 +1,9 @@
 /** Unsplash photo ids. The CDN serves AVIF or WebP at the size each screen needs. */
 export const photos = {
-  hero: { id: '1514282401047-d79a71a590e8', alt: 'Overwater villas curving across a turquoise lagoon, seen from above' },
-  santorini: { id: '1570077188670-e3a8d69ac5ff', alt: 'Whitewashed houses and a windmill on a hillside in Santorini' },
-  traveller: { id: '1503220317375-aaad61436b1b', alt: 'Traveller with a backpack looking out over a mountain lake' },
+  hero: { id: '1505881502353-a1986add3762', alt: 'Wooden jetty leading across clear water to a small palm-covered island' },
+  clouds: { id: '1500835556837-99ac94a94552', alt: 'Sunlight breaking through clouds, seen from the air' },
+  freedom: { id: '1490730141103-6cac27aaab94', alt: 'Person standing with arms outstretched before a still sea at dusk' },
+  boat: { id: '1476514525535-07fb3b4ae5f1', alt: 'View from the bow of a wooden boat on a mountain lake' },
   maldives: { id: '1590523277543-a94d2e4eb00b', alt: 'Thatched water villas over a bright lagoon in the Maldives' },
   bali: { id: '1537996194471-e657df975ab4', alt: 'Tiered lakeside temple at Ulun Danu Beratan, Bali' },
   switzerland: { id: '1530122037265-a5f1f91d3b99', alt: 'Alpine village beneath the cliffs of Lauterbrunnen, Switzerland' },
@@ -23,12 +24,13 @@ export const photos = {
   hiker: { id: '1551632811-561732d1e306', alt: 'Hiker on a trail towards snow-covered peaks' },
   penida: { id: '1573790387438-4da905039392', alt: 'Dramatic sea cliffs and a hidden beach on Nusa Penida' },
   jetty: { id: '1544550581-5f7ceaf7f992', alt: 'Wooden jetty leading to villas over clear water' },
-  palmBeach: { id: '1519046904884-53103b34b206', alt: 'Palm tree and swing on a white beach' },
-  lagoon: { id: '1589394815804-964ed0be2eb5', alt: 'Green limestone cliffs either side of a turquoise lagoon' },
 } as const;
 
 export type PhotoKey = keyof typeof photos;
 
+/** The logo blue. The CDN tints every photo with it, so the whole site stays in one colour. */
+const SHADE = '1b78b5';
+
 export function photoUrl(key: PhotoKey, width: number, quality = 70) {
-  return `https://images.unsplash.com/photo-${photos[key].id}?auto=format&fit=crop&w=${width}&q=${quality}`;
+  return `https://images.unsplash.com/photo-${photos[key].id}?auto=format&fit=crop&w=${width}&q=${quality}&monochrome=${SHADE}`;
 }

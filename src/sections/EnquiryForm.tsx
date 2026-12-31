@@ -36,7 +36,7 @@ function Row({ field, label, error, required, hint, className = '', children }: 
       </label>
       {children}
       {error ? (
-        <p id={`f-${field}-note`} className="mt-1.5 flex gap-1.5 text-sm text-danger"><AlertCircle aria-hidden size={16} className="mt-0.5 shrink-0" />{error}</p>
+        <p id={`f-${field}-note`} className="mt-1.5 flex gap-1.5 text-sm font-semibold text-danger"><AlertCircle aria-hidden size={16} className="mt-0.5 shrink-0" />{error}</p>
       ) : hint ? (
         <p id={`f-${field}-note`} className="mt-1.5 text-sm text-muted">{hint}</p>
       ) : null}
@@ -55,7 +55,7 @@ function Confirmation({ onReset }: { onReset: () => void }) {
     <div className="grid min-h-[34rem] place-items-center py-10 text-center">
       <div>
         <CheckCircle2 aria-hidden size={64} strokeWidth={1.3} className="mx-auto text-brand" />
-        <h3 ref={heading} tabIndex={-1} className="mt-6 text-4xl outline-none md:text-5xl">Thank You for Choosing ORVIA!</h3>
+        <h3 ref={heading} tabIndex={-1} className="mt-6 text-3xl outline-none md:text-4xl">Thank You for Choosing ORVIA!</h3>
         <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted">
           Your travel consultation request has been received. Our team will get in touch with you shortly.
         </p>
@@ -76,9 +76,10 @@ export function EnquiryForm() {
 
   useEffect(() => {
     if (!prefill.key) return;
-    const { service, destination } = prefill;
-    setValues((v) => ({ ...v, ...(service && { service }), ...(destination && { destination }) }));
-    setErrors((e) => ({ ...e, ...(service && { service: undefined }), ...(destination && { destination: undefined }) }));
+    const { key: _key, ...given } = prefill;
+    const chosen = Object.entries(given).filter(([, value]) => value);
+    setValues((v) => ({ ...v, ...Object.fromEntries(chosen) }));
+    setErrors((e) => ({ ...e, ...Object.fromEntries(chosen.map(([field]) => [field, undefined])) }));
     setStatus((s) => (s === 'sent' ? 'idle' : s));
   }, [prefill]);
 
@@ -126,7 +127,7 @@ export function EnquiryForm() {
     'aria-describedby': errors[field] || hasHint ? `f-${field}-note` : undefined,
     className: 'field',
   });
-  const legend = 'mb-4 font-display text-[1.65rem] leading-none font-semibold text-deep';
+  const legend = 'mb-4 font-display text-2xl leading-none text-deep';
   const slots = availableSlots(values.appointmentDate);
 
   return (
@@ -202,7 +203,7 @@ export function EnquiryForm() {
 
       <div role="alert">
         {failure && (
-          <p className="mt-6 flex gap-2.5 rounded-xl bg-[#fdf0ef] p-4 text-danger"><AlertCircle aria-hidden size={20} className="mt-0.5 shrink-0" />{failure}</p>
+          <p className="mt-6 flex gap-2.5 rounded-xl border-2 border-danger bg-sky p-4 font-medium text-danger"><AlertCircle aria-hidden size={20} className="mt-0.5 shrink-0" />{failure}</p>
         )}
       </div>
       <Button type="submit" arrow={status === 'idle'} disabled={status === 'sending'} className="mt-7 min-h-14 w-full text-base">

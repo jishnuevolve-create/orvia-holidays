@@ -7,12 +7,14 @@ const round = 'grid size-13 place-items-center rounded-full shadow-lift transiti
 
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const [note, setNote] = useState(false);
   useEffect(() => {
     // Appears when the reader turns back up or reaches the end, so it does not sit over content.
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      setAtTop(y < window.innerHeight / 2);
       const atEnd = y + window.innerHeight > document.documentElement.scrollHeight - 200;
       if (y < window.innerHeight) setShowTop(false);
       else if (atEnd || y < last - 4) setShowTop(true);
@@ -23,9 +25,9 @@ export function FloatingActions() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const whatsappLook = `${round} bg-[#0f7a5a] text-white hover:bg-[#0b6349]`;
+  const whatsappLook = `${round} bg-brand text-white ring-2 ring-white/70 hover:bg-deep`;
   return (
-    <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
+    <div className={`fixed right-4 bottom-4 z-30 flex flex-col items-end gap-3 transition-opacity duration-300 md:right-6 md:bottom-6 ${atTop ? 'max-md:invisible max-md:opacity-0' : ''}`}>
       <a
         href="#home"
         aria-label="Back to top"

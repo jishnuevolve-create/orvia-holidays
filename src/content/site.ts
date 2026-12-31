@@ -10,42 +10,42 @@ export const reasons: { icon: LucideIcon; title: string; text: string }[] = [
 ];
 
 export type Destination = {
-  name: string; region: string; photo: PhotoKey; short: string; detail: string; highlights: string[]; season: string; span: string;
+  name: string; region: string; photo: PhotoKey; short: string; detail: string; highlights: string[]; season: string;
 };
 
 export const destinations: Destination[] = [
   {
-    name: 'Maldives', region: 'Indian Ocean', photo: 'maldives', span: 'sm:col-span-2 lg:col-span-7 lg:row-span-2',
+    name: 'Maldives', region: 'Indian Ocean', photo: 'maldives',
     short: 'Lagoon villas, coral reefs and unhurried days by the water.',
     detail: 'More than a thousand coral islands scattered across the Indian Ocean. Most resorts have an island to themselves, reached by speedboat or seaplane.',
     highlights: ['Snorkelling on house reefs', 'Overwater and beach villas', 'Sandbank picnics and sunset cruises'], season: 'November to April is usually driest',
   },
   {
-    name: 'Bali', region: 'Indonesia', photo: 'bali', span: 'lg:col-span-5',
+    name: 'Bali', region: 'Indonesia', photo: 'bali',
     short: 'Lakeside temples, rice terraces and surf at sunset.',
     detail: 'One island with very different sides: the green uplands around Ubud, the beaches of the south, and quiet lakes and temples in the highlands.',
     highlights: ['Temple visits and dance performances', 'Rice terraces around Ubud', 'Day trip to Nusa Penida'], season: 'April to October is usually driest',
   },
   {
-    name: 'Switzerland', region: 'Central Europe', photo: 'switzerland', span: 'lg:col-span-5',
+    name: 'Switzerland', region: 'Central Europe', photo: 'switzerland',
     short: 'Alpine villages, waterfalls and railways above the clouds.',
     detail: 'Lakes, peaks and villages linked by one of the easiest rail networks in Europe, which makes it simple to see a lot without driving.',
     highlights: ['Panoramic mountain railways', 'Lauterbrunnen and Interlaken', 'Lake cruises and summer hikes'], season: 'June to September for walking, December to March for snow',
   },
   {
-    name: 'Dubai', region: 'United Arab Emirates', photo: 'dubai', span: 'lg:col-span-4',
+    name: 'Dubai', region: 'United Arab Emirates', photo: 'dubai',
     short: 'Bold skylines, warm sea and desert evenings.',
     detail: 'Record-setting architecture and beach resorts on one side, old souks and open desert on the other. It suits short breaks and family trips alike.',
     highlights: ['Views from the Burj Khalifa', 'Desert safari and dinner', 'Creek crossings and the old souks'], season: 'November to March is coolest',
   },
   {
-    name: 'Thailand', region: 'Southeast Asia', photo: 'thailand', span: 'lg:col-span-4',
+    name: 'Thailand', region: 'Southeast Asia', photo: 'thailand',
     short: 'Longtail boats, limestone bays and lively street food.',
     detail: 'Combine Bangkok’s temples and markets with the beaches of the Andaman coast or the Gulf islands, or head north to the hills of Chiang Mai.',
     highlights: ['Island hopping from Krabi or Phuket', 'Bangkok temples and markets', 'Cooking classes in Chiang Mai'], season: 'November to March for the Andaman coast',
   },
   {
-    name: 'Paris', region: 'France', photo: 'paris', span: 'sm:col-span-2 lg:col-span-4',
+    name: 'Paris', region: 'France', photo: 'paris',
     short: 'Riverside walks, grand museums and long dinners.',
     detail: 'A city best seen on foot, one neighbourhood at a time, with palaces, gardens and vineyards within easy reach by train.',
     highlights: ['The Louvre and Musée d’Orsay', 'Seine cruise at dusk', 'Day trip to Versailles'], season: 'April to June and September to October',
@@ -61,15 +61,15 @@ export const services: { title: (typeof SERVICES)[number]; text: string; photo: 
   { title: 'Customised Travel Planning', text: 'Start with an idea and we will help shape the whole trip around it.', photo: 'planning' },
 ];
 
-export const gallery: { photo: PhotoKey; label: string; span: string }[] = [
-  { photo: 'cove', label: 'Beautiful beaches', span: 'row-span-2' },
-  { photo: 'nightResort', label: 'Luxury resorts', span: 'col-span-2' },
-  { photo: 'kyoto', label: 'Cultural experiences', span: 'row-span-2' },
-  { photo: 'diver', label: 'Adventure travel', span: '' },
-  { photo: 'penida', label: 'Scenic coastlines', span: '' },
-  { photo: 'alpineLake', label: 'Mountain destinations', span: 'col-span-2' },
-  { photo: 'jetty', label: 'Island escapes', span: '' },
-  { photo: 'hiker', label: 'Trails and treks', span: '' },
+export const gallery: { photo: PhotoKey; label: string }[] = [
+  { photo: 'cove', label: 'Beautiful beaches' },
+  { photo: 'nightResort', label: 'Luxury resorts' },
+  { photo: 'kyoto', label: 'Cultural experiences' },
+  { photo: 'diver', label: 'Adventure travel' },
+  { photo: 'penida', label: 'Scenic coastlines' },
+  { photo: 'alpineLake', label: 'Mountain destinations' },
+  { photo: 'jetty', label: 'Island escapes' },
+  { photo: 'hiker', label: 'Trails and treks' },
 ];
 
 export const steps = [

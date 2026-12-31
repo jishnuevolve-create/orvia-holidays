@@ -11,7 +11,7 @@ if (!template.includes('<!--app-->')) throw new Error('index.html is missing the
 const base = process.env.BASE_PATH || '/';
 // Preload the two Latin fonts used above the fold, so text does not reflow when they arrive.
 const preloads = readdirSync('dist/assets')
-  .filter((f) => /-latin-wght-normal-.*\.woff2$/.test(f))
+  .filter((f) => /^(young-serif-latin-400|montserrat-latin-wght)-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('');
 writeFileSync(page, template.replace('</title>', () => `</title>${preloads}`).replace('<!--app-->', () => render()));

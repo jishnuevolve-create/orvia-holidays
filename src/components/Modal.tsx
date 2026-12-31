@@ -17,6 +17,7 @@ export function Modal({ label, onClose, className = '', children }: Props) {
   }, []);
   return (
     <dialog
+      data-lenis-prevent
       ref={ref}
       aria-label={label}
       onCancel={(e) => { e.preventDefault(); onClose(); }}

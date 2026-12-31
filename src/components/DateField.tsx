@@ -7,11 +7,13 @@ const Calendar = lazy(() => import('./Calendar.tsx'));
 type Props = {
   id: string; value: string; onChange: (iso: string) => void; label: string; placeholder: string;
   required?: boolean; invalid?: boolean; describedBy?: string;
+  /** Unboxed, with the calendar opening upwards, for the hero's trip bar. */
+  bare?: boolean;
 };
 
 export const parseISO = (iso: string) => new Date(`${iso}T00:00:00`);
 
-export function DateField({ id, value, onChange, label, placeholder, required, invalid, describedBy }: Props) {
+export function DateField({ id, value, onChange, label, placeholder, required, invalid, describedBy, bare }: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -49,13 +51,13 @@ export function DateField({ id, value, onChange, label, placeholder, required, i
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         onClick={() => setOpen(!open)}
-        className="field flex items-center justify-between gap-2 text-left"
+        className={bare ? 'block w-full text-left' : 'field flex items-center justify-between gap-2 text-left'}
       >
         <span className={shown ? '' : 'text-muted'}>{shown || placeholder}</span>
-        <CalendarDays aria-hidden size={18} className="shrink-0 text-brand" />
+        {!bare && <CalendarDays aria-hidden size={18} className="shrink-0 text-brand" />}
       </button>
       {open && (
-        <div role="dialog" aria-label={label} className="absolute top-full left-0 z-20 mt-2 min-h-80 min-w-[18.5rem] rounded-2xl bg-white p-3 shadow-lift ring-1 ring-deep/10">
+        <div role="dialog" aria-label={label} data-lenis-prevent className={`absolute left-0 z-20 ${bare ? 'bottom-full mb-6' : 'top-full mt-2'} min-h-80 min-w-[18.5rem] rounded-2xl bg-white p-3 text-ink shadow-lift ring-1 ring-deep/10`}>
           <Suspense fallback={<p className="p-4 text-sm text-muted">Loading calendar…</p>}>
             <Calendar
               selected={value ? parseISO(value) : undefined}

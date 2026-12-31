@@ -1,63 +1,75 @@
-import { useScroll, useTransform } from 'motion/react';
+import { Plane } from 'lucide-react';
+import { useMotionTemplate, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import * as m from 'motion/react-m';
-import { MapPin } from 'lucide-react';
 import { useRef } from 'react';
 import { Button } from '../components/Button.tsx';
 import { Photo } from '../components/Photo.tsx';
-import { Reveal } from '../components/Reveal.tsx';
-import { island } from '../lib/coastlines.ts';
 
+const STORY = 'At ORVIA Holidays Pvt. Ltd., we believe every journey deserves to be extraordinary. We help travellers discover new destinations, experience different cultures, and create memories that last a lifetime.';
+
+const span = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
+
+function Word({ children, progress, at }: { children: string; progress: MotionValue<number>; at: number }) {
+  const opacity = useTransform(progress, (p) => 0.22 + 0.78 * span(p, at, at + 0.05));
+  return <m.span style={{ opacity }}>{children} </m.span>;
+}
+
+/**
+ * The logo's plane circles a window onto the sky. Scrolling flies you through it,
+ * then the ORVIA story lights up word by word.
+ */
 export function About() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const drift = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const ref = useRef<HTMLElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const p = useTransform(scrollYProgress, (v) => (still ? 1 : v));
+
+  // Ease in, so the window opens slowly and then rushes past.
+  const open = useTransform(p, (v) => span(v, 0.06, 0.42) ** 2.4);
+  const near = useTransform(open, (v) => 23 * (1 - v));
+  const far = useTransform(open, (v) => 75 * v);
+  const clipPath = useMotionTemplate`circle(calc(${near}vmin + ${far}vmax) at 50% 50%)`;
+  const zoom = useTransform(p, [0, 0.45, 1], [1.35, 1.1, 1]);
+  const orbit = useTransform(p, [0, 0.42], [-70, 230]);
+  const ringScale = useTransform(open, [0, 1], [1, 5]);
+  const ringFade = useTransform(p, [0.26, 0.4], [1, 0]);
+  const titleFade = useTransform(p, [0.12, 0.27], [1, 0]);
+  const left = useTransform(p, [0, 0.3], ['0vw', '-16vw']);
+  const right = useTransform(p, [0, 0.3], ['0vw', '16vw']);
+  const shade = useTransform(p, [0.34, 0.5], [0, 1]);
+  const storyFade = useTransform(p, [0.4, 0.47], [0, 1]);
+  const words = STORY.split(' ');
 
   return (
-    <section id="about" className="section-y relative -mt-px overflow-hidden bg-white">
-      <div className="shell grid items-center gap-14 lg:grid-cols-[1.12fr_1fr] lg:gap-20">
-        <div ref={ref} className="relative mx-auto aspect-[10/9] w-full max-w-[42rem]">
-          <svg aria-hidden viewBox="0 0 1000 1000" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
-            <defs>
-              <clipPath id="island" clipPathUnits="objectBoundingBox"><path d={island} transform="scale(0.001)" /></clipPath>
-            </defs>
-            {[[76, '#f1f8fc'], [48, '#e0f0f8'], [22, '#c3e2f1']].map(([w, color]) => (
-              <path key={w} d={island} fill="none" stroke={color as string} strokeWidth={w} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            ))}
-          </svg>
-          <div className="absolute inset-0" style={{ clipPath: 'url(#island)' }}>
-            <Photo photo="santorini" sizes="(min-width: 64rem) 44rem, 95vw" />
-          </div>
+    <section id="about" ref={ref} className="relative z-10 h-[380vh] bg-mist motion-reduce:h-svh">
+      <div className="sticky top-0 grid h-svh place-items-center overflow-clip">
+        <m.div style={{ opacity: titleFade }} aria-hidden className="absolute inset-0 flex flex-col items-center justify-between py-[13svh] text-center md:justify-center md:py-0">
+          <m.span style={{ x: left }} className="font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-none text-deep md:absolute md:top-[15%] md:left-[6%]">Discover</m.span>
+          <m.span style={{ x: right }} className="font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-none text-brand md:absolute md:right-[6%] md:bottom-[13%]">the World</m.span>
+        </m.div>
 
-          <svg aria-hidden viewBox="0 0 100 90" className="absolute inset-0 size-full overflow-visible">
-            <path d="M14 24C32 4 62 8 74 46" fill="none" stroke="#fff" strokeWidth="0.55" strokeDasharray="1.6 1.6" strokeLinecap="round" />
-          </svg>
-          <MapPin aria-hidden className="absolute top-[20%] left-[11%] size-8 fill-brand stroke-white" />
+        <m.div style={{ clipPath }} className="absolute inset-0 bg-brand">
+          <m.div style={{ scale: zoom }} className="absolute inset-0"><Photo photo="clouds" sizes="(min-width: 48rem) 130vw, 200vh" /></m.div>
+          <m.div style={{ opacity: shade }} className="absolute inset-0 bg-abyss/65" />
+        </m.div>
 
-          <m.div style={{ y: drift }} className="absolute right-0 -bottom-[7%] w-[41%] sm:right-[2%]">
-            <div className="rotate-[4deg] rounded-2xl bg-white p-2 shadow-lift sm:p-2.5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                <Photo photo="traveller" sizes="(min-width: 64rem) 18rem, 42vw" className="object-[70%_50%]" />
-              </div>
-            </div>
+        <m.div aria-hidden style={{ scale: ringScale, opacity: ringFade }} className="absolute size-[54vmin]">
+          <m.div style={{ rotate: orbit }} className="size-full text-brand">
+            <svg viewBox="0 0 100 100" className="size-full overflow-visible">
+              <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" pathLength="100" strokeDasharray="74 26" transform="rotate(94 50 50)" />
+            </svg>
+            <Plane className="absolute top-[2%] left-1/2 size-[15%] -translate-1/2 rotate-45 fill-current" strokeWidth={0.5} />
           </m.div>
-        </div>
+        </m.div>
 
-        <Reveal>
-          <p className="mb-4 text-sm font-semibold text-brand-dark">About ORVIA Holidays</p>
-          <h2 className="heading-xl">Discover the World With ORVIA</h2>
-          <p className="mt-4 font-display text-2xl font-semibold text-brand-dark">Your Trusted Partner in Every Journey</p>
-          <div className="mt-6 max-w-[34rem] space-y-4 leading-relaxed text-muted">
-            <p>
-              At ORVIA Holidays Pvt. Ltd., we believe every journey deserves to be extraordinary. We are passionate about helping
-              travellers discover new destinations, experience different cultures, and create memories that last a lifetime.
-            </p>
-            <p>
-              From carefully planned holidays to personalised travel experiences, our focus is on making every journey comfortable,
-              memorable, and hassle-free.
-            </p>
-          </div>
-          <Button href="#why" arrow className="mt-8">Discover Our Story</Button>
-        </Reveal>
+        <m.div style={{ opacity: storyFade }} className="shell relative max-w-[62rem]! text-center text-white">
+          <p className="caps text-glow">About ORVIA Holidays</p>
+          <h2 className="sr-only">Discover the World With ORVIA</h2>
+          <p className="mt-6 font-display text-[clamp(1.45rem,3.6vw,2.9rem)] leading-[1.32] text-balance">
+            {words.map((word, i) => <Word key={i} progress={p} at={0.46 + (0.4 * i) / words.length}>{word}</Word>)}
+          </p>
+          <Button href="#why" variant="glass" arrow className="mt-10">Discover Our Story</Button>
+        </m.div>
       </div>
     </section>
   );
