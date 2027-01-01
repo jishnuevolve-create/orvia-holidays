@@ -3,16 +3,19 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 type Props = { label: string; onClose: () => void; className?: string; children: ReactNode };
 
-/** Native modal dialog: the browser handles focus trapping, Escape and focus return. Mount it to open. */
+/** Native modal dialog: the browser handles focus trapping and Escape. Mount it to open. */
 export function Modal({ label, onClose, className = '', children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
+    const opener = document.activeElement;
     if (!dialog.open) dialog.showModal();
     document.documentElement.style.overflow = 'hidden';
     return () => {
       document.documentElement.style.overflow = '';
       dialog.close();
+      // React has already removed the dialog here, so the browser cannot return focus itself.
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
   }, []);
   return (
