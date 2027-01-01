@@ -23,7 +23,7 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
   const arrow = 'grid size-12 place-items-center rounded-full bg-sky text-brand transition-colors hover:bg-brand hover:text-white';
   return (
     <Modal label="Photo gallery" onClose={onClose} className="w-[72rem]">
-      <div className="photo h-[min(72dvh,46rem)]">
+      <div className="bg-sky h-[min(72dvh,46rem)]">
         <img key={photo} src={photoUrl(photo, 1600, 80)} alt={photos[photo].alt} className="size-full object-contain" />
       </div>
       <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-7">

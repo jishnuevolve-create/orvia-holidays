@@ -185,24 +185,6 @@
   }
 }
 
-/* Screening the logo blue over greyscale maps black to exactly #1b78b5 and white to white. */
-.photo {
-  isolation: isolate;
-  overflow: hidden;
-  background: #000;
-}
-.photo:not(.absolute) {
-  position: relative;
-}
-.photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--color-brand);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
 .round-btn {
   display: grid;
   place-items: center;

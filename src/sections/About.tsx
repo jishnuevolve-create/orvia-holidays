@@ -10,7 +10,7 @@ const STORY = 'At ORVIA Holidays Pvt. Ltd., we believe every journey deserves to
 const span = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 
 function Word({ children, progress, at }: { children: string; progress: MotionValue<number>; at: number }) {
-  const opacity = useTransform(progress, (p) => 0.35 + 0.65 * span(p, at, at + 0.05));
+  const opacity = useTransform(progress, (p) => 0.45 + 0.55 * span(p, at, at + 0.05));
   return <m.span style={{ opacity }}>{children} </m.span>;
 }
 
@@ -50,7 +50,7 @@ export function About() {
 
         <m.div style={{ clipPath }} className="absolute inset-0 bg-brand">
           <m.div style={{ scale: zoom }} className="absolute inset-0"><Photo photo="clouds" sizes="(min-width: 48rem) 130vw, 200vh" /></m.div>
-          <m.div style={{ opacity: shade }} className="absolute inset-0 bg-brand/85" />
+          <m.div style={{ opacity: shade }} className="absolute inset-0 bg-brand/80" />
         </m.div>
 
         <m.div aria-hidden style={{ scale: ringScale, opacity: ringFade }} className="absolute size-[54vmin]">

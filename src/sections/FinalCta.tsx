@@ -13,7 +13,7 @@ export function FinalCta() {
   return (
     <section id="begin" ref={ref} className="sheet isolate z-10 flex min-h-svh items-center overflow-clip bg-brand">
       <m.div style={{ scale }} className="absolute inset-0 -z-10 origin-[55%_40%] max-md:bottom-[38%]"><Photo photo="freedom" decorative sizes="(min-width: 48rem) 130vw, 170vh" className="object-[56%_50%]" /></m.div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand via-brand via-45% to-transparent md:bg-linear-to-r md:from-brand md:via-brand/85 md:via-40% md:to-transparent md:to-75%" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-brand via-brand via-45% to-transparent md:bg-linear-to-r md:from-brand/95 md:via-brand/65 md:via-35% md:to-transparent md:to-65%" />
       <div className="shell py-28 max-md:self-end">
         <Reveal><p className="caps text-white">Ready for your next story?</p></Reveal>
         <Heading onDark className="mt-5 max-w-[42rem] text-[clamp(2.4rem,5.6vw,5rem)] leading-[1.05]">{'The World Is Waiting.\nLet’s Explore It Together.'}</Heading>

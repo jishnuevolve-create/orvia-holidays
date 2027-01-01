@@ -1,7 +1,7 @@
-/** Unsplash photo ids. The CDN serves AVIF or WebP at the size each screen needs. */
+/** Unsplash photo ids. The CDN serves them as WebP at the size each screen needs. */
 export const photos = {
   hero: { id: '1505881502353-a1986add3762', alt: 'Wooden jetty leading across clear water to a small palm-covered island' },
-  clouds: { id: '1500835556837-99ac94a94552', alt: 'Sunlight breaking through clouds, seen from the air' },
+  clouds: { id: '1513002749550-c59d786b8e6c', alt: 'Blue sky above a sea of white clouds, seen from the air' },
   freedom: { id: '1490730141103-6cac27aaab94', alt: 'Person standing with arms outstretched before a still sea at dusk' },
   boat: { id: '1476514525535-07fb3b4ae5f1', alt: 'View from the bow of a wooden boat on a mountain lake' },
   maldives: { id: '1590523277543-a94d2e4eb00b', alt: 'Thatched water villas over a bright lagoon in the Maldives' },
@@ -28,9 +28,6 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos;
 
-/** Photos arrive in greyscale; `.photo` in index.css then turns black into the logo blue and leaves white as it is. */
-const SHADE = 'sat=-100&con=25&gam=-15';
-
-export function photoUrl(key: PhotoKey, width: number, quality = 70) {
-  return `https://images.unsplash.com/photo-${photos[key].id}?auto=format&fit=crop&w=${width}&q=${quality}&${SHADE}`;
+export function photoUrl(key: PhotoKey, width: number, quality = 75) {
+  return `https://images.unsplash.com/photo-${photos[key].id}?fm=webp&fit=crop&w=${width}&q=${quality}`;
 }

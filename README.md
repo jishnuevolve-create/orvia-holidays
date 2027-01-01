@@ -52,6 +52,6 @@ The preview settings (`BASE_PATH`, `VITE_PREVIEW`) live only in that workflow. A
 - `shared/enquiry.ts`: form fields and validation, used by the page and the server
 - `public/brand/`: official logo, colour and white, extracted from the supplied PDF
 
-Photos are from Unsplash. Its CDN serves AVIF or WebP at the right size and turns each one into the logo blue and white (`SHADE` in `src/content/images.ts`).
+Photos are from Unsplash. Its CDN serves them in natural colour, as WebP, at the right size (`src/content/images.ts`).
 
-The site uses two colours only: the logo blue, `#1b78b5`, and white. Headings use Young Serif and text uses Montserrat, the closest open-licence matches to the lettering in the logo.
+Apart from the photos, the site uses two colours only: the logo blue, `#1b78b5`, and white. Headings use Young Serif and text uses Montserrat, the closest open-licence matches to the lettering in the logo.

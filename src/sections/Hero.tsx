@@ -66,8 +66,8 @@ export function Hero() {
         <m.div style={{ scale }} className="absolute inset-0 -z-10 origin-[50%_42%] max-md:bottom-[45%] md:-right-[26%]">
           <div className="arrive absolute inset-0 origin-[50%_42%]"><Photo photo="hero" priority sizes="(min-width: 48rem) 140vw, 180vh" /></div>
         </m.div>
-        <div className="absolute inset-0 -z-10 max-md:hidden bg-linear-to-r from-brand via-brand/90 via-55% to-transparent to-85% max-lg:via-75% max-lg:to-120%" />
-        <div className="absolute inset-x-0 top-0 -z-10 h-28 md:h-48 bg-linear-to-b from-brand via-brand/80 via-50% to-transparent" />
+        <div className="absolute inset-0 -z-10 max-md:hidden bg-linear-to-r from-brand/95 via-brand/70 via-38% to-transparent to-72% max-lg:via-60% max-lg:to-110%" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-28 md:h-48 bg-linear-to-b from-brand/80 to-transparent" />
 
         {/* On phones the blue starts just above the text, whatever the screen height. */}
         <div className="relative max-md:before:absolute max-md:before:inset-x-0 max-md:before:top-0 max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-linear-to-b max-md:before:from-transparent max-md:before:to-brand max-md:before:to-[7rem]">
@@ -78,9 +78,9 @@ export function Hero() {
               Discover extraordinary destinations. Experience unforgettable journeys.
             </p>
             <div className="rise relative z-10 mt-8 max-w-[47rem] [animation-delay:0.3s]"><TripBar /></div>
-            <ul className="rise mt-9 grid gap-x-10 gap-y-4 [animation-delay:0.45s] max-lg:hidden lg:flex">
+            <ul className="rise mt-9 grid gap-3 [animation-delay:0.45s] max-lg:hidden lg:flex">
               {promises.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-center gap-3">
+                <li key={title} className="flex items-center gap-3 rounded-full bg-brand p-1.5 pr-6">
                   <span className="grid size-11 place-items-center rounded-full bg-white text-brand"><Icon aria-hidden size={20} strokeWidth={1.7} /></span>
                   <span className="text-sm"><strong className="block font-semibold">{title}</strong><span className="text-white">{text}</span></span>
                 </li>

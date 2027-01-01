@@ -13,7 +13,7 @@ export function Process() {
   return (
     <section id="how" ref={ref} className="sheet isolate z-10 overflow-clip bg-brand py-24 text-white md:py-36">
       <m.div style={{ y }} className="absolute inset-x-0 -inset-y-[12%] -z-10"><Photo photo="boat" decorative sizes="(min-width: 48rem) 110vw, 220vh" /></m.div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand via-brand/60 to-brand/80" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-brand via-brand/40 via-40% to-transparent to-75%" />
       <div className="shell">
         <Reveal><p className="caps text-white">How it works</p></Reveal>
         <Heading onDark className="heading-xl mt-4">Your Journey, Made Simple</Heading>
